@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تسجيل رحلات أنجال إلى المدينة المنورة 2027</title>
+<meta name="description" content="نموذج تسجيل المشاركين في رحلات أنجال إلى المدينة المنورة وبيانات حجز القطار.">
+<meta property="og:title" content="رحلات أنجال إلى المدينة المنورة 2027">
+<meta property="og:description" content="سجّل ابنك أو ابنتك في رحلة أنجال: بيانات حجز القطار وإقرار ولي الأمر.">
+<meta property="og:image" content="anjaal-logo.png">
+<meta name="theme-color" content="#13365E">
+<link rel="icon" href="anjaal-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#13365E; --blue:#095283; --blue2:#004B7E;
+  --lime:#BDD032; --orange:#F7941D; --gold:#F1B519; --grey:#4F4F51;
+  --bg:#F3F6FA; --card:#FFFFFF; --line:#DCE3EC; --muted:#6B7685; --err:#C62D2D; --ok:#2E8B57;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:#1C2633;line-height:1.6;font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:28px 18px 86px;text-align:center}
+.hero::before{content:"ANJAAL";position:absolute;inset:auto -10% 6px auto;font-weight:900;font-size:min(34vw,260px);letter-spacing:-.02em;color:rgba(255,255,255,.045);line-height:1;direction:ltr;pointer-events:none}
+.swoosh{position:absolute;left:-30%;width:160%;height:140px;border-radius:50%;border-top:10px solid;opacity:.9;pointer-events:none}
+.s1{border-color:var(--gold);top:118px;transform:rotate(-7deg);opacity:.22}
+.s2{border-color:var(--orange);top:134px;transform:rotate(-5deg);opacity:.28}
+.s3{border-color:var(--lime);top:150px;transform:rotate(-3deg);opacity:.34}
+.logo-card{position:relative;display:inline-block;background:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.25);animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.logo-card img{display:block;width:150px;height:auto}
+.hero h1{position:relative;margin:20px 0 6px;font-size:clamp(24px,6.4vw,34px);font-weight:900;line-height:1.3;animation:rise .8s .1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span{color:var(--lime)}
+.hero p{position:relative;margin:0 auto;max-width:520px;color:rgba(255,255,255,.82);animation:rise .8s .18s cubic-bezier(.2,.8,.2,1) both}
+.train{position:relative;margin:18px auto 0;max-width:420px;height:48px;animation:rise .8s .26s both}
+.train .track{position:absolute;inset:auto 0 24px 0;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 10px,transparent 10px 18px)}
+.train .pin{position:absolute;bottom:0;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.8)}
+.train .pin::before{content:"";position:absolute;top:-12px;width:9px;height:9px;border-radius:50%;background:var(--lime);inset-inline-start:0}
+.train .pin.a{right:0}.train .pin.b{left:0}
+.train .pin.b::before{inset-inline-start:auto;inset-inline-end:0}
+.train .loco{position:absolute;bottom:25px;right:6%;width:54px;height:16px;background:#fff;border-radius:12px 4px 4px 12px;animation:ride 6s ease-in-out infinite alternate}
+.train .loco::after{content:"";position:absolute;inset:4px 10px 6px 14px;background:repeating-linear-gradient(90deg,var(--blue) 0 6px,transparent 6px 10px);border-radius:2px}
+@keyframes ride{to{right:calc(94% - 54px)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- layout ---------- */
+main{max-width:640px;margin:-62px auto 0;padding:0 14px 60px;position:relative}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 6px 24px rgba(19,54,94,.08);padding:20px 18px;margin-bottom:16px;border:1px solid rgba(19,54,94,.05)}
+.sec-h{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.num{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--blue)}
+.c-lime .num{background:var(--lime);color:var(--navy)} .c-orange .num{background:var(--orange)} .c-gold .num{background:var(--gold);color:var(--navy)}
+.sec-h h2{margin:0;font-size:19px;font-weight:800;color:var(--navy)}
+.sec-h small{display:block;color:var(--muted);font-size:13px;font-weight:500}
+.hint{font-size:13px;color:var(--muted);margin:-6px 0 12px}
+
+/* trips */
+.trips{display:grid;gap:10px}
+.trip{position:relative;display:flex;gap:12px;align-items:center;padding:14px;border:2px solid var(--line);border-radius:16px;cursor:pointer;transition:.2s;background:#fff}
+.trip:hover{border-color:#b9c6d6}
+.trip input{position:absolute;opacity:0;pointer-events:none}
+.trip .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#F0F4F9}
+.trip b{display:block;color:var(--navy);font-size:16px}
+.trip span{display:block;color:var(--muted);font-size:14px}
+.trip .tag{margin-inline-start:auto;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+.tag.g{background:#FDF1DF;color:#B5650A}.tag.b{background:#E6F0F8;color:var(--blue)}
+.trip:has(input:checked){border-color:var(--blue);background:#F4F9FD;box-shadow:0 0 0 4px rgba(9,82,131,.1)}
+.trip:has(input:checked) .ic{background:var(--blue);color:#fff}
+.trip:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+
+/* fields */
+.grid{display:grid;gap:12px}
+@media(min-width:520px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
+.f{display:flex;flex-direction:column;gap:5px}
+.f label,.f .lbl{font-weight:700;font-size:14px;color:#2A3646}
+.req{color:var(--orange)}
+.f input,.f select,.f textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;background:#FBFCFE;font-size:16px;transition:.15s;min-height:48px}
+.f textarea{min-height:70px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(9,82,131,.12)}
+.f input[dir=ltr]{text-align:right}
+.f .err{display:none;color:var(--err);font-size:13px;font-weight:600}
+.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--err);background:#FFF7F7}
+.f.bad .err{display:block}
+.f .note{font-size:12.5px;color:var(--muted)}
+
+/* participant */
+.kid{border:1.5px dashed #C9D5E3;border-radius:16px;padding:16px 14px;margin-bottom:14px;position:relative;animation:rise .45s both}
+.kid-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.kid-h b{color:var(--blue);font-size:16px}
+.rm{border:0;background:#FDECEC;color:var(--err);border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer}
+.age{display:inline-block;margin-top:4px;font-size:13px;color:var(--blue);font-weight:700}
+.yn{display:flex;gap:8px}
+.yn label{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;font-weight:700;background:#FBFCFE}
+.yn label{position:relative}
+.yn input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.yn label:has(input:checked){border-color:var(--blue);background:var(--blue);color:#fff}
+.yn label:has(input:focus-visible){outline:3px solid var(--gold)}
+.more{display:none}.more.on{display:flex}
+.add{width:100%;border:2px dashed var(--lime);background:#FAFCEF;color:#5D6A10;border-radius:14px;padding:13px;font-weight:800;cursor:pointer;font-size:15px}
+.add:hover{background:#F3F8D9}
+
+/* consent */
+.consent{background:#F7F9FC;border-radius:14px;padding:14px 16px;font-size:14.5px;color:#2A3646;border-inline-start:4px solid var(--gold)}
+.consent ol{margin:8px 0 0;padding-inline-start:20px}
+.consent li{margin-bottom:6px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.check.bad{border-color:var(--err);background:#FFF7F7}
+
+/* submit */
+.submit{width:100%;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:900;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--blue),var(--navy));box-shadow:0 10px 24px rgba(19,54,94,.3);position:relative;overflow:hidden}
+.submit::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,var(--lime),var(--orange),var(--gold))}
+.submit:disabled{opacity:.7;cursor:wait}
+.formerr{display:none;margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#FDECEC;color:var(--err);font-weight:700;font-size:14.5px}
+.formerr.on{display:block}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* done */
+#done{display:none;text-align:center}
+#done.on{display:block;animation:rise .5s both}
+.tick{width:84px;height:84px;margin:6px auto 12px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
+.tick svg{width:44px;height:44px;stroke:var(--navy);stroke-width:4;fill:none;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .6s .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#done h2{color:var(--navy);margin:0 0 4px;font-size:24px}
+.ref{display:inline-block;direction:ltr;background:#F0F4F9;border-radius:10px;padding:4px 12px;font-weight:800;color:var(--blue);letter-spacing:.5px}
+.sum{text-align:right;margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.sum div>span:first-child{color:var(--muted);white-space:nowrap}
+.again{margin-top:16px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:12px;padding:10px 18px;font-weight:800;cursor:pointer}
+
+footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 14px 30px}
+footer b{color:var(--orange)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="swoosh s1"></div><div class="swoosh s2"></div><div class="swoosh s3"></div>
+  <div class="logo-card"><img src="anjaal-logo.png" width="1081" height="962" alt="أنجال للاستشارات التربوية والتعليمية"></div>
+  <h1>رحلات أنجال إلى <span>المدينة المنورة</span> 2027</h1>
+  <p>نموذج تسجيل المشاركين وبيانات حجز القطار، يعبّئه ولي الأمر مرة واحدة لكل أبنائه في الرحلة نفسها.</p>
+  <div class="train" aria-hidden="true"><div class="track"></div><div class="loco"></div><span class="pin a">جدة</span><span class="pin b">المدينة المنورة</span></div>
+</header>
+
+<main>
+<form id="form" novalidate>
+  <div class="hp" aria-hidden="true"><label>الموقع<input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <section class="card c-lime">
+    <div class="sec-h"><div class="num">1</div><h2>اختر الرحلة<small>لكل رحلة تسجيل مستقل</small></h2></div>
+    <div class="trips" id="trips">
+      <label class="trip"><input type="radio" name="trip" value="t1"><div class="ic">🌸</div><div><b>رحلة البنات الأولى</b><span>الخميس 21 – السبت 23 يناير 2027</span></div><em class="tag g">بنات</em></label>
+      <label class="trip"><input type="radio" name="trip" value="t2"><div class="ic">🌸</div><div><b>رحلة البنات الثانية</b><span>الخميس 28 – السبت 30 يناير 2027</span></div><em class="tag g">بنات</em></label>
+      <label class="trip"><input type="radio" name="trip" value="t3"><div class="ic">⭐</div><div><b>رحلة الأولاد</b><span>الخميس 4 – السبت 6 فبراير 2027</span></div><em class="tag b">أولاد</em></label>
+    </div>
+    <div class="f" id="tripErr"><span class="err">اختر الرحلة.</span></div>
+  </section>
+
+  <section class="card">
+    <div class="sec-h"><div class="num">2</div><h2>بيانات المشارك<small>تُكتب كما في الهوية تمامًا، فهي المستخدمة في حجز القطار</small></h2></div>
+    <div id="kids"></div>
+    <button type="button" class="add" id="addKid">＋ إضافة مشارك آخر في الرحلة نفسها</button>
+  </section>
+
+  <section class="card c-orange">
+    <div class="sec-h"><div class="num">3</div><h2>بيانات ولي الأمر</h2></div>
+    <div class="grid">
+      <div class="f"><label for="gName">الاسم الثلاثي لولي الأمر <span class="req">*</span></label><input id="gName" autocomplete="name" maxlength="80"><span class="err">اكتب الاسم الثلاثي.</span></div>
+      <div class="grid g2">
+        <div class="f"><label for="gRel">صلة القرابة <span class="req">*</span></label><select id="gRel"><option value="">اختر</option><option>الأب</option><option>الأم</option><option>الأخ</option><option>الأخت</option><option>العم</option><option>الخال</option><option>الجد</option><option>الجدة</option><option>أخرى</option></select><span class="err">اختر صلة القرابة.</span></div>
+        <div class="f"><label for="gPhone">رقم الجوال <span class="req">*</span></label><input id="gPhone" type="tel" inputmode="numeric" dir="ltr" placeholder="05XXXXXXXX" maxlength="10" autocomplete="tel"><span class="err">رقم جوال سعودي من 10 أرقام يبدأ بـ 05.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card c-gold">
+    <div class="sec-h"><div class="num">4</div><h2>رقم الطوارئ<small>شخص آخر غير ولي الأمر نتصل به إن تعذّر الوصول إليه</small></h2></div>
+    <div class="grid">
+      <div class="f"><label for="eName">الاسم <span class="req">*</span></label><input id="eName" maxlength="80"><span class="err">اكتب اسم شخص الطوارئ.</span></div>
+      <div class="grid g2">
+        <div class="f"><label for="eRel">صلة القرابة <span class="req">*</span></label><select id="eRel"><option value="">اختر</option><option>الأب</option><option>الأم</option><option>الأخ</option><option>الأخت</option><option>العم</option><option>العمة</option><option>الخال</option><option>الخالة</option><option>الجد</option><option>الجدة</option><option>أخرى</option></select><span class="err">اختر صلة القرابة.</span></div>
+        <div class="f"><label for="ePhone">رقم الجوال <span class="req">*</span></label><input id="ePhone" type="tel" inputmode="numeric" dir="ltr" placeholder="05XXXXXXXX" maxlength="10"><span class="err" data-def="رقم جوال سعودي من 10 أرقام يبدأ بـ 05.">رقم جوال سعودي من 10 أرقام يبدأ بـ 05.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sec-h"><div class="num">5</div><h2>إقرار ولي الأمر</h2></div>
+    <div class="consent">
+      أُقرّ أنا ولي أمر المشارك (المشاركين) المذكورين في هذا النموذج بموافقتي على اشتراكه في رحلة <b>أنجال للاستشارات التربوية والتعليمية</b> إلى المدينة المنورة في التاريخ المختار، وأُقرّ بما يلي:
+      <ol>
+        <li>أن جميع البيانات التي أدخلتها صحيحة ومطابقة لوثيقة الهوية، وأتحمّل ما يترتب على أي خطأ فيها عند حجز القطار.</li>
+        <li>أنني أفصحتُ عن الحالة الصحية للمشارك والأدوية التي يحتاجها، وسأزوّده بأدويته مع تعليمات استخدامها.</li>
+        <li>أنني أفوّض المشرفين والمشرفات باتخاذ الإجراء المناسب عند أي طارئ صحي، ومنه نقله إلى أقرب جهة صحية، مع إبلاغي فورًا.</li>
+        <li>أنني وجّهتُ ابني (ابنتي) بالالتزام بتعليمات المشرفين والمشرفات وأنظمة القطار والفندق والمسجد النبوي، وأنه عند مخالفة تعرّض سلامته أو سلامة غيره للخطر يُتواصل معي لاتخاذ اللازم.</li>
+        <li>أنني أوافق على أن تُستخدم هذه البيانات لحجز الرحلة وتنظيمها فقط.</li>
+      </ol>
+    </div>
+    <label class="check" id="consentBox"><input type="checkbox" id="consent"><span>قرأتُ الإقرار وأوافق على اشتراك ابني (ابنتي) في الرحلة.</span></label>
+  </section>
+
+  <div class="formerr" id="formErr" role="alert"></div>
+  <button class="submit" id="submit" type="submit">إرسال التسجيل</button>
+</form>
+
+<section class="card" id="done" aria-live="polite">
+  <div class="tick"><svg viewBox="0 0 48 48"><path d="M12 25l8 8 16-17"/></svg></div>
+  <h2>تم التسجيل بنجاح</h2>
+  <p>رقم التسجيل: <span class="ref" id="dRef"></span></p>
+  <p class="hint" style="margin:6px 0 0">احتفظ بصورة من هذه الصفحة. سيتواصل معك فريق أنجال بتفاصيل الرحلة.</p>
+  <div class="sum" id="dSum"></div>
+  <button class="again" type="button" onclick="location.reload()">تسجيل رحلة أخرى</button>
+</section>
+</main>
+
+<footer>أنجال للاستشارات التربوية والتعليمية · <b>بمتعة الابن نربي</b></footer>
+
+<template id="kidTpl">
+  <div class="kid">
+    <div class="kid-h"><b class="kt">المشارك 1</b><button type="button" class="rm">حذف</button></div>
+    <div class="grid">
+      <div class="grid g3">
+        <div class="f"><label>الاسم الأول <span class="req">*</span></label><input data-k="first" maxlength="40"><span class="err">مطلوب.</span></div>
+        <div class="f"><label>اسم الأب <span class="req">*</span></label><input data-k="middle" maxlength="40"><span class="err">مطلوب.</span></div>
+        <div class="f"><label>اسم العائلة <span class="req">*</span></label><input data-k="family" maxlength="40"><span class="err">مطلوب.</span></div>
+      </div>
+      <div class="grid g2">
+        <div class="f"><label>تاريخ الميلاد (ميلادي) <span class="req">*</span></label><input data-k="dob" type="date" min="2005-01-01" max="2024-12-31"><span class="age"></span><span class="err">أدخل تاريخ الميلاد.</span></div>
+        <div class="f"><label>الجنسية <span class="req">*</span></label>
+          <select data-k="nationality"><option value="">اختر</option><option selected>سعودي</option><option>يمني</option><option>مصري</option><option>سوداني</option><option>سوري</option><option>أردني</option><option>فلسطيني</option><option>لبناني</option><option>عراقي</option><option>باكستاني</option><option>هندي</option><option>بنغلاديشي</option><option>إندونيسي</option><option>أخرى</option></select><span class="err">اختر الجنسية.</span></div>
+      </div>
+      <div class="f more" data-wrap="natOther"><label>اكتب الجنسية <span class="req">*</span></label><input data-k="natOther" maxlength="40"><span class="err">اكتب الجنسية.</span></div>
+      <div class="grid g2">
+        <div class="f"><label>نوع الوثيقة <span class="req">*</span></label><select data-k="docType"><option>هوية وطنية</option><option>إقامة</option><option>جواز سفر</option></select></div>
+        <div class="f"><label>رقم الوثيقة <span class="req">*</span></label><input data-k="docNo" inputmode="numeric" dir="ltr" maxlength="12" autocomplete="off"><span class="note">رقم هوية الطفل السعودي مدوّن في سجل الأسرة.</span><span class="err">رقم الهوية 10 أرقام يبدأ بـ 1.</span></div>
+      </div>
+      <div class="f"><span class="lbl">هل لديه حالة صحية أو حساسية يلزم أن يعرفها المشرفون؟ <span class="req">*</span></span>
+        <div class="yn"><label><input type="radio" data-k="hasHealth" value="no">لا</label><label><input type="radio" data-k="hasHealth" value="yes">نعم</label></div><span class="err">اختر نعم أو لا.</span></div>
+      <div class="f more" data-wrap="health"><label>اذكرها باختصار <span class="req">*</span></label><input data-k="health" maxlength="300" placeholder="مثال: ربو، حساسية من الفول السوداني"><span class="err">اكتب الحالة باختصار.</span></div>
+      <div class="f"><span class="lbl">هل يتناول أدوية أثناء الرحلة؟ <span class="req">*</span></span>
+        <div class="yn"><label><input type="radio" data-k="hasMeds" value="no">لا</label><label><input type="radio" data-k="hasMeds" value="yes">نعم</label></div><span class="err">اختر نعم أو لا.</span></div>
+      <div class="f more" data-wrap="meds"><label>اسم الدواء وموعده <span class="req">*</span></label><input data-k="meds" maxlength="300" placeholder="مثال: بخاخ فنتولين عند اللزوم"><span class="err">اكتب اسم الدواء وموعده.</span></div>
+    </div>
+  </div>
+</template>
+
+<script>
+// رابط خادم Google Apps Script بعد النشر
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyYS1-RBNCHYOLbQ95Rnrpfs5hb9bO0Zf2BQUpNlMVZ9-DZUBFfN08KK4TASnlHkoHX/exec";
+const TRIP_START = { t1: "2027-01-21", t2: "2027-01-28", t3: "2027-02-04" };
+const TRIP_NAME = { t1: "رحلة البنات الأولى (21–23 يناير 2027)", t2: "رحلة البنات الثانية (28–30 يناير 2027)", t3: "رحلة الأولاد (4–6 فبراير 2027)" };
+const MAX_KIDS = 6;
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const toEn = s => String(s || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+let uid = 0;
+
+function tripVal() { const r = $('input[name=trip]:checked'); return r ? r.value : ""; }
+
+function ageAt(dob, ref) {
+  if (!dob || !ref) return "";
+  const a = new Date(dob), b = new Date(ref);
+  let y = b.getFullYear() - a.getFullYear();
+  if (b.getMonth() < a.getMonth() || (b.getMonth() === a.getMonth() && b.getDate() < a.getDate())) y--;
+  return y >= 0 ? y : "";
+}
+
+function refreshKids() {
+  const kids = $$(".kid");
+  kids.forEach((k, i) => {
+    $(".kt", k).textContent = "المشارك " + (i + 1);
+    $(".rm", k).style.display = kids.length > 1 ? "" : "none";
+    updateAge(k);
+  });
+  $("#addKid").style.display = kids.length >= MAX_KIDS ? "none" : "";
+}
+
+function updateAge(k) {
+  const a = ageAt($('[data-k=dob]', k).value, TRIP_START[tripVal()]);
+  $(".age", k).textContent = a !== "" ? "العمر وقت الرحلة: " + a + " سنة" : "";
+}
+
+function addKid(focus) {
+  const node = $("#kidTpl").content.firstElementChild.cloneNode(true);
+  const n = ++uid;
+  $$('input[type=radio]', node).forEach(r => r.name = r.dataset.k + "_" + n);
+  $$(".f", node).forEach((f, i) => {
+    const c = f.querySelector("input:not([type=radio]),select");
+    const l = f.querySelector("label");
+    if (c && l && !l.querySelector("input")) { c.id = "k" + n + "_" + i; l.htmlFor = c.id; }
+  });
+  const nat = $('[data-k=nationality]', node), docT = $('[data-k=docType]', node), docN = $('[data-k=docNo]', node);
+  nat.addEventListener("change", () => {
+    $('[data-wrap=natOther]', node).classList.toggle("on", nat.value === "أخرى");
+    if (nat.value === "سعودي") docT.value = "هوية وطنية";
+    else if (nat.value && docT.value === "هوية وطنية") docT.value = "إقامة";
+    docHint();
+  });
+  function docHint() {
+    const passport = docT.value === "جواز سفر";
+    docN.inputMode = passport ? "text" : "numeric";
+    docN.maxLength = passport ? 12 : 10;
+    $(".note", docN.parentNode).textContent = docT.value === "هوية وطنية" ? "رقم هوية الطفل السعودي مدوّن في سجل الأسرة." : docT.value === "إقامة" ? "رقم الإقامة 10 أرقام يبدأ بـ 2، مدوّن في إقامة ولي الأمر (التابعين)." : "اكتب رقم الجواز كما هو.";
+  }
+  docT.addEventListener("change", docHint);
+  docN.addEventListener("input", () => { docN.value = toEn(docN.value).replace(docT.value === "جواز سفر" ? /[^A-Za-z0-9]/g : /\D/g, "").toUpperCase(); });
+  $('[data-k=dob]', node).addEventListener("change", () => updateAge(node));
+  [["hasHealth", "health"], ["hasMeds", "meds"]].forEach(([q, w]) => {
+    $$(`[data-k=${q}]`, node).forEach(r => r.addEventListener("change", () => $(`[data-wrap=${w}]`, node).classList.toggle("on", r.value === "yes" && r.checked)));
+  });
+  $(".rm", node).addEventListener("click", () => { node.remove(); refreshKids(); });
+  $$("input,select", node).forEach(el => el.addEventListener("input", () => el.closest(".f")?.classList.remove("bad")));
+  $$("input,select", node).forEach(el => el.addEventListener("change", () => el.closest(".f")?.classList.remove("bad")));
+  $("#kids").appendChild(node);
+  refreshKids();
+  if (focus) $('[data-k=first]', node).focus();
+}
+
+$("#addKid").addEventListener("click", () => addKid(true));
+$$('input[name=trip]').forEach(r => r.addEventListener("change", () => { $("#tripErr").classList.remove("bad"); $$(".kid").forEach(updateAge); }));
+["gPhone", "ePhone"].forEach(id => $("#" + id).addEventListener("input", e => { e.target.value = toEn(e.target.value).replace(/\D/g, "").slice(0, 10); }));
+$$("#form > section input, #form > section select").forEach(el => ["input", "change"].forEach(ev => el.addEventListener(ev, () => el.closest(".f")?.classList.remove("bad"))));
+$("#consent").addEventListener("change", () => $("#consentBox").classList.remove("bad"));
+addKid(false);
+
+function bad(el, msg) {
+  const f = el.closest(".f") || el;
+  f.classList.add("bad");
+  if (msg) { const e = f.querySelector(".err"); if (e) e.textContent = msg; }
+  return f;
+}
+const arName = v => v.trim().length >= 2;
+
+function collect() {
+  const errs = [];
+  $$(".bad").forEach(x => x.classList.remove("bad"));
+  const trip = tripVal();
+  if (!trip) errs.push(bad($("#tripErr")));
+  const ids = new Set();
+  const participants = $$(".kid").map(k => {
+    const g = key => $(`[data-k=${key}]`, k);
+    const rv = key => { const r = $(`[data-k=${key}]:checked`, k); return r ? r.value : ""; };
+    ["first", "middle", "family"].forEach(x => { if (!arName(g(x).value)) errs.push(bad(g(x))); });
+    const dob = g("dob").value;
+    const age = ageAt(dob, TRIP_START[trip] || "2027-01-21");
+    if (!dob) errs.push(bad(g("dob"), "أدخل تاريخ الميلاد."));
+    else if (age === "" || age < 4 || age > 20) errs.push(bad(g("dob"), "تحقق من تاريخ الميلاد."));
+    let nat = g("nationality").value;
+    if (!nat) errs.push(bad(g("nationality")));
+    if (nat === "أخرى") { nat = g("natOther").value.trim(); if (!nat) errs.push(bad(g("natOther"))); }
+    const dt = g("docType").value, dn = g("docNo").value.trim().toUpperCase();
+    let ok = dt === "هوية وطنية" ? /^1\d{9}$/.test(dn) : dt === "إقامة" ? /^2\d{9}$/.test(dn) : /^[A-Z0-9]{5,12}$/.test(dn);
+    if (!ok) errs.push(bad(g("docNo"), dt === "هوية وطنية" ? "رقم الهوية 10 أرقام يبدأ بـ 1." : dt === "إقامة" ? "رقم الإقامة 10 أرقام يبدأ بـ 2." : "رقم الجواز غير صحيح."));
+    else if (ids.has(dn)) errs.push(bad(g("docNo"), "هذا الرقم مكرر في النموذج."));
+    ids.add(dn);
+    const hh = rv("hasHealth"), hm = rv("hasMeds");
+    if (!hh) errs.push(bad($(`[data-k=hasHealth]`, k)));
+    if (!hm) errs.push(bad($(`[data-k=hasMeds]`, k)));
+    if (hh === "yes" && !g("health").value.trim()) errs.push(bad(g("health")));
+    if (hm === "yes" && !g("meds").value.trim()) errs.push(bad(g("meds")));
+    return {
+      first: g("first").value.trim(), middle: g("middle").value.trim(), family: g("family").value.trim(),
+      dob, age: String(age), nationality: nat, docType: dt, docNo: dn,
+      hasHealth: hh === "yes", health: hh === "yes" ? g("health").value.trim() : "",
+      hasMeds: hm === "yes", meds: hm === "yes" ? g("meds").value.trim() : ""
+    };
+  });
+  const gName = $("#gName").value.trim(), eName = $("#eName").value.trim();
+  const gPhone = $("#gPhone").value, ePhone = $("#ePhone").value;
+  if (gName.split(/\s+/).filter(Boolean).length < 3) errs.push(bad($("#gName")));
+  if (!$("#gRel").value) errs.push(bad($("#gRel")));
+  if (!/^05\d{8}$/.test(gPhone)) errs.push(bad($("#gPhone")));
+  if (eName.length < 3) errs.push(bad($("#eName")));
+  if (!$("#eRel").value) errs.push(bad($("#eRel")));
+  if (!/^05\d{8}$/.test(ePhone)) errs.push(bad($("#ePhone"), "رقم جوال سعودي من 10 أرقام يبدأ بـ 05."));
+  else if (ePhone === gPhone) errs.push(bad($("#ePhone"), "اكتب رقمًا مختلفًا عن رقم ولي الأمر."));
+  if (!$("#consent").checked) { $("#consentBox").classList.add("bad"); errs.push($("#consentBox")); }
+  return {
+    errs,
+    data: {
+      trip, participants,
+      guardian: { name: gName, relation: $("#gRel").value, phone: gPhone },
+      emergency: { name: eName, relation: $("#eRel").value, phone: ePhone },
+      consent: $("#consent").checked, signature: gName,
+      website: $("[name=website]").value
+    }
+  };
+}
+
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const fe = $("#formErr"); fe.classList.remove("on");
+  const { errs, data } = collect();
+  if (errs.length) {
+    fe.textContent = errs.length === 1 ? "حقل واحد يحتاج تصحيحًا، وهو مظلل بالأحمر." : "عدد الحقول التي تحتاج تصحيحًا: " + errs.length + "، وهي مظللة بالأحمر.";
+    fe.classList.add("on");
+    errs[0].scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  const btn = $("#submit"); btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
+  try {
+    if (!ENDPOINT) throw new Error("لم يُربط النموذج بالخادم بعد.");
+    const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(data) });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || "تعذّر الحفظ.");
+    showDone(out, data);
+  } catch (err) {
+    fe.textContent = err.message && /[؀-ۿ]/.test(err.message) ? err.message : "تعذّر الإرسال، تحقق من الاتصال وحاول مرة أخرى.";
+    fe.classList.add("on");
+    fe.scrollIntoView({ behavior: "smooth", block: "center" });
+  } finally { btn.disabled = false; btn.textContent = "إرسال التسجيل"; }
+});
+
+function showDone(out, d) {
+  $("#form").style.display = "none";
+  $("#dRef").textContent = out.ref;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const mask = n => n.length > 4 ? "••••••" + n.slice(-4) : n;
+  let h = `<div><span>الرحلة</span><span>${esc(TRIP_NAME[d.trip])}</span></div>`;
+  d.participants.forEach((p, i) => { h += `<div><span>المشارك ${i + 1}</span><span>${esc(p.first + " " + p.middle + " " + p.family)} · <span dir="ltr">${esc(mask(p.docNo))}</span></span></div>`; });
+  h += `<div><span>ولي الأمر</span><span>${esc(d.guardian.name)} · <span dir="ltr">${esc(d.guardian.phone)}</span></span></div>`;
+  h += `<div><span>الطوارئ</span><span>${esc(d.emergency.name)} · <span dir="ltr">${esc(d.emergency.phone)}</span></span></div>`;
+  $("#dSum").innerHTML = h;
+  $("#done").classList.add("on");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>

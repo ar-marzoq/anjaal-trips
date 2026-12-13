@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تسجيل رحلات أنجال</title>
+<link rel="icon" href="anjaal-logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--navy:#13365E;--blue:#095283;--lime:#BDD032;--orange:#F7941D;--gold:#F1B519;--bg:#F3F6FA;--line:#DCE3EC;--muted:#6B7685}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:#1C2633}
+header{background:var(--navy);color:#fff;padding:18px;display:flex;align-items:center;gap:14px}
+header img{width:64px;height:auto;background:#fff;border-radius:12px;padding:6px}
+header h1{margin:0;font-size:20px}
+header small{display:block;color:rgba(255,255,255,.7);font-weight:500}
+main{max-width:1100px;margin:0 auto;padding:18px 14px 50px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(19,54,94,.07);margin-bottom:16px}
+#login{max-width:380px;margin:40px auto}
+input{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:12px;direction:ltr;text-align:center;letter-spacing:1px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;background:var(--blue);color:#fff}
+button.alt{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.err{color:#C62D2D;font-weight:700;margin-top:8px;min-height:1.4em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.stat{border-radius:14px;padding:14px;color:#fff;background:var(--blue)}
+.stat:nth-child(1){background:linear-gradient(135deg,#E78A12,#F7941D)}
+.stat:nth-child(2){background:linear-gradient(135deg,#B57D07,#F1B519)}
+.stat:nth-child(3){background:linear-gradient(135deg,#004B7E,#095283)}
+.stat:nth-child(4){background:var(--navy)}
+.stat b{font-size:34px;display:block;line-height:1.1}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tabs button{background:#E9EEF5;color:var(--navy)}
+.tabs button.on{background:var(--navy);color:#fff}
+.wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:65vh}
+table{border-collapse:collapse;width:100%;font-size:13.5px;white-space:nowrap}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+th{position:sticky;top:0;background:var(--navy);color:#fff;font-weight:700}
+td.flag{background:#FFF4E5;font-weight:700}
+tr:nth-child(even) td{background:#FAFBFD}
+.muted{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header><img src="anjaal-logo.png" width="1081" height="962" alt="أنجال"><div><h1>لوحة تسجيل رحلات المدينة المنورة 2027</h1><small>خاصة بإدارة أنجال</small></div></header>
+<main>
+  <div class="card" id="login">
+    <p style="margin-top:0;font-weight:700">رمز الدخول</p>
+    <input id="key" autocomplete="off" placeholder="ANJ-XXXX-XXXX-XXXX">
+    <div class="err" id="err"></div>
+    <button id="go" style="width:100%">دخول</button>
+  </div>
+  <div id="app" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="card" style="margin-top:16px">
+      <div class="bar">
+        <div class="tabs bar" id="tabs" style="margin:0"></div>
+        <span style="flex:1"></span>
+        <button id="xlsAll">تنزيل Excel لكل الرحلات</button>
+        <button class="alt" id="xlsOne">تنزيل الرحلة المعروضة</button>
+        <button class="alt" id="reload">تحديث</button>
+      </div>
+      <p class="muted" id="note"></p>
+      <div class="wrap"><table id="tbl"></table></div>
+    </div>
+  </div>
+</main>
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyYS1-RBNCHYOLbQ95Rnrpfs5hb9bO0Zf2BQUpNlMVZ9-DZUBFfN08KK4TASnlHkoHX/exec";
+let DATA = null, cur = "t1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function load() {
+  const key = $("#key").value.trim();
+  $("#err").textContent = ""; $("#go").disabled = true; $("#go").textContent = "جارٍ التحميل…";
+  try {
+    const r = await fetch(ENDPOINT + "?action=list&key=" + encodeURIComponent(key) + "&t=" + Date.now());
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error);
+    DATA = d; sessionStorage.setItem("anjKey", key);
+    $("#login").hidden = true; $("#app").hidden = false; render();
+  } catch (e) { $("#err").textContent = e.message || "تعذّر الاتصال."; }
+  finally { $("#go").disabled = false; $("#go").textContent = "دخول"; }
+}
+
+function render() {
+  const t = DATA.trips, keys = Object.keys(t);
+  let total = 0, st = "";
+  keys.forEach(k => { const n = t[k].rows.length; total += n; st += `<div class="stat"><b>${n}</b>${esc(t[k].label)}</div>`; });
+  st += `<div class="stat"><b>${total}</b>إجمالي المشاركين</div>`;
+  $("#stats").innerHTML = st;
+  $("#tabs").innerHTML = keys.map(k => `<button data-k="${k}" class="${k === cur ? "on" : ""}">${esc(t[k].sheet)} (${t[k].rows.length})</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { cur = b.dataset.k; render(); });
+  const H = DATA.headers, rows = t[cur].rows;
+  const hi = [H.indexOf("حالة صحية"), H.indexOf("أدوية")];
+  $("#tbl").innerHTML = `<tr><th>#</th>${H.map(h => `<th>${esc(h)}</th>`).join("")}</tr>` +
+    (rows.length ? rows.map((r, i) => `<tr><td>${i + 1}</td>${r.map((c, j) => `<td class="${hi.includes(j) && c === "نعم" ? "flag" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")
+      : `<tr><td colspan="${H.length + 1}" class="muted" style="text-align:center;padding:24px">لا يوجد تسجيل في هذه الرحلة بعد.</td></tr>`);
+  const flagged = rows.filter(r => r[hi[0]] === "نعم" || r[hi[1]] === "نعم").length;
+  $("#note").textContent = `الأعمدة من «الاسم الأول» إلى «الجنسية» بترتيب نموذج قطار الحرمين. ${flagged ? "مشاركون لديهم حالة صحية أو أدوية: " + flagged + " (مظللون)." : ""}`;
+}
+
+function sheetFor(k) {
+  const ws = XLSX.utils.aoa_to_sheet([DATA.headers, ...DATA.trips[k].rows]);
+  ws["!cols"] = DATA.headers.map(h => ({ wch: Math.max(12, h.length + 4) }));
+  ws["!views"] = [{ RTL: true }];
+  return ws;
+}
+function save(keys, name) {
+  const wb = XLSX.utils.book_new();
+  wb.Workbook = { Views: [{ RTL: true }] };
+  keys.forEach(k => XLSX.utils.book_append_sheet(wb, sheetFor(k), DATA.trips[k].sheet.slice(0, 31)));
+  XLSX.writeFile(wb, name);
+}
+const today = () => new Date().toISOString().slice(0, 10);
+$("#xlsAll").onclick = () => save(Object.keys(DATA.trips), `Anjaal-Madinah-Trips-${today()}.xlsx`);
+$("#xlsOne").onclick = () => save([cur], `Anjaal-${cur}-${today()}.xlsx`);
+$("#reload").onclick = () => { $("#key").value = sessionStorage.getItem("anjKey") || ""; $("#login").hidden = false; $("#app").hidden = true; load(); };
+$("#go").onclick = load;
+$("#key").addEventListener("keydown", e => { if (e.key === "Enter") load(); });
+const saved = sessionStorage.getItem("anjKey"); if (saved) { $("#key").value = saved; load(); }
+</script>
+</body>
+</html>
