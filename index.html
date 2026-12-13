@@ -328,6 +328,18 @@ $$("#form > section input, #form > section select").forEach(el => ["input", "cha
 $("#consent").addEventListener("change", () => $("#consentBox").classList.remove("bad"));
 addKid(false);
 
+// رابط خاص بكل رحلة: ?trip=t1 أو t2 أو t3
+(function lockTrip() {
+  const t = new URLSearchParams(location.search).get("trip");
+  if (!TRIP_START[t]) return;
+  const r = $(`input[name=trip][value=${t}]`);
+  r.checked = true;
+  $$('input[name=trip]').forEach(x => { if (x !== r) x.closest(".trip").remove(); });
+  r.closest(".trip").style.cursor = "default";
+  $("#trips").closest("section").querySelector("h2").innerHTML = "رحلتك<small>هذا الرابط خاص بهذه الرحلة</small>";
+  document.title = "تسجيل " + TRIP_NAME[t] + " | أنجال";
+})();
+
 function bad(el, msg) {
   const f = el.closest(".f") || el;
   f.classList.add("bad");
